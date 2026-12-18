@@ -4,17 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Miller's BPM</title>
-<meta name="claude:search" content="A retro early-1990s style web page called Miller's BPM. It shows a photo of Miller in front of a wall of records and his current tempo, 108 BPM, in big blinking red text, under a blinking live now badge. Gray background, Times New Roman and beveled borders, like a Netscape-era home page.">
+<meta name="claude:search" content="A retro early-1990s style web page called Miller's BPM. It shows a photo of Miller in front of a wall of records and his current tempo, 108 BPM, in big blinking red text, under a blinking live now badge and a live listener counter. Gray background, Times New Roman and beveled borders, like a Netscape-era home page.">
 <style>
 :root{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;background:#c0c0c0;color:#000;font:17px/1.4 "Times New Roman",Times,serif}
-main{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.5vh;padding:16px;text-align:center}
+main{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2vh;padding:12px 16px;text-align:center}
 h1{font-size:clamp(32px,7vh,52px);margin:0;line-height:1.05;color:#000080}
 .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:24px}
 .photo{border:4px outset #fff;background:#fff}
-.photo img{display:block;height:min(46vh,560px);width:auto;max-width:100%}
+.photo img{display:block;height:min(42vh,560px);width:auto;max-width:100%}
 table{border:4px ridge #fff;background:#000080;border-spacing:4px}
 td{border:2px inset #fff;padding:8px 24px;background:#000}
 .label{font:bold 18px Arial,Helvetica,sans-serif;color:#fff;background:#000080;border:0}
@@ -22,13 +22,20 @@ td{border:2px inset #fff;padding:8px 24px;background:#000}
 .num small{font-size:.35em;color:#ff0}
 .live{display:inline-flex;align-items:center;gap:8px;background:#f00;color:#fff;font:bold 18px Arial,Helvetica,sans-serif;padding:4px 14px;border:3px outset #ff8080}
 .dot{width:12px;height:12px;border-radius:50%;background:#fff;animation:blink 1s steps(1) infinite}
+.top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center}
+.listen{display:inline-flex;align-items:center;gap:8px;font:bold 16px Arial,Helvetica,sans-serif}
+.counter{display:inline-flex;gap:2px;background:#000;padding:3px;border:2px inset #fff}
+.counter span{background:#222;color:#0f0;font:bold 20px "Courier New",monospace;padding:0 4px}
 @keyframes blink{50%{opacity:0}}
 @media (prefers-reduced-motion:reduce){.num,.dot{animation:none}}
 </style>
 </head>
 <body>
 <main>
-  <div class="live"><span class="dot"></span>LIVE NOW</div>
+  <div class="top">
+    <div class="live"><span class="dot"></span>LIVE NOW</div>
+    <div class="listen"><span class="counter" id="count" aria-label="24,000"></span> live listeners</div>
+  </div>
   <h1>Miller's BPM</h1>
   <div class="wrap">
     <div class="photo"><img src="miller-3.jpg" alt="Miller wearing headphones over his eyes and sticking his tongue out, in front of shelves of vinyl records" width="480" height="640"></div>
@@ -38,5 +45,14 @@ td{border:2px inset #fff;padding:8px 24px;background:#000}
     </table>
   </div>
 </main>
+<script>
+{
+  const el=document.getElementById('count');
+  let n=24000;
+  const draw=()=>{const t=n.toLocaleString('en-US');el.setAttribute('aria-label',t);el.innerHTML=[...t].map(c=>'<span>'+c+'</span>').join('')};
+  draw();
+  if(!matchMedia('(prefers-reduced-motion:reduce)').matches)setInterval(()=>{n=Math.max(23800,Math.min(24400,n+Math.round((Math.random()-.45)*40)));draw()},1500);
+}
+</script>
 </body>
 </html>
