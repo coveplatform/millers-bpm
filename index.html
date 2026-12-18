@@ -4,88 +4,36 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Millers BPM</title>
-<meta name="claude:search" content="A retro early-1990s style personal home page called Millers BPM. It shows a photo of Miller in front of a wall of records and his current tempo, 106 BPM, in big blinking text. Gray background, Times New Roman, blue underlined links, horizontal rules, a marquee, a hit counter and an under construction sign, like a Geocities or Netscape-era web page.">
+<meta name="claude:search" content="A retro early-1990s style web page called Millers BPM. It shows a photo of Miller in front of a wall of records and his current tempo, 106 BPM, in big blinking red text. Gray background, Times New Roman and beveled borders, like a Netscape-era home page.">
 <style>
 :root{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:#c0c0c0;color:#000;font:17px/1.4 "Times New Roman",Times,serif;overflow-x:clip}
-main{max-width:640px;margin:0 auto;padding:16px;text-align:center}
-h1{font-size:clamp(34px,8vw,52px);margin:8px 0 0;line-height:1.05;color:#000080;font-weight:bold}
-h1 small{display:block;font-size:17px;color:#000;font-weight:normal;font-style:italic;margin-top:6px}
-hr{border:0;border-top:2px solid #808080;border-bottom:2px solid #fff;margin:18px 0}
-a{color:#0000ee}a:visited{color:#551a8b}
-.marq{background:#000;color:#0f0;font:bold 16px "Courier New",monospace;overflow:hidden;white-space:nowrap;border:2px inset #fff;padding:4px 0}
-.marq span{display:inline-block;padding-left:100%;animation:scroll 14s linear infinite}
-@keyframes scroll{to{transform:translateX(-100%)}}
-figure{margin:0}
-.photo{display:inline-block;border:4px outset #fff;background:#fff;padding:0;max-width:100%}
-.photo img{display:block;width:100%;max-width:420px;height:auto}
-figcaption{font-style:italic;margin-top:6px}
-table.bpm{margin:0 auto;border:4px ridge #fff;background:#000080;border-collapse:separate;border-spacing:4px}
-table.bpm td{border:2px inset #fff;padding:10px 24px;color:#ff0;background:#000}
-.label{font:bold 18px Arial,Helvetica,sans-serif;color:#fff !important;background:#000080 !important;border:0 !important}
-.num{font:bold clamp(72px,22vw,140px)/1 "Courier New",monospace;color:#f00 !important;letter-spacing:4px;animation:blink 1s steps(1) infinite}
-.unit{font-size:.35em;color:#ff0;letter-spacing:0}
+html,body{height:100%}
+body{margin:0;background:#c0c0c0;color:#000;font:17px/1.4 "Times New Roman",Times,serif}
+main{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.5vh;padding:16px;text-align:center}
+h1{font-size:clamp(32px,7vh,52px);margin:0;line-height:1.05;color:#000080}
+.wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:24px}
+.photo{border:4px outset #fff;background:#fff}
+.photo img{display:block;height:min(52vh,560px);width:auto;max-width:100%}
+table{border:4px ridge #fff;background:#000080;border-spacing:4px}
+td{border:2px inset #fff;padding:8px 24px;background:#000}
+.label{font:bold 18px Arial,Helvetica,sans-serif;color:#fff;background:#000080;border:0}
+.num{font:bold clamp(64px,14vh,130px)/1 "Courier New",monospace;color:#f00;animation:blink 1s steps(1) infinite}
+.num small{font-size:.35em;color:#ff0}
 @keyframes blink{50%{opacity:0}}
-.heart{display:inline-block;color:#f00;font-size:28px;animation:beat .566s ease-out infinite}
-@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.35)}}
-.uc{display:inline-block;background:repeating-linear-gradient(45deg,#ff0 0 14px,#000 14px 28px);padding:6px;margin:4px}
-.uc b{display:block;background:#ff0;padding:4px 12px;font:bold 15px Arial,sans-serif}
-.counter{display:inline-flex;gap:2px;background:#000;padding:3px;border:2px inset #fff;vertical-align:middle}
-.counter span{background:#222;color:#0f0;font:bold 20px "Courier New",monospace;padding:0 5px}
-.nav{font-size:16px}
-.tiny{font-size:14px}
-.badges{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0}
-.badge{width:88px;height:31px;border:2px outset #fff;font:bold 10px/1.1 Arial,sans-serif;display:flex;align-items:center;justify-content:center;text-align:center;padding:2px}
-.b1{background:#000;color:#0ff}.b2{background:#008080;color:#fff}.b3{background:#800000;color:#ff0}
-@media (prefers-reduced-motion:reduce){.marq span,.num,.heart{animation:none}.marq span{padding-left:0}}
+@media (prefers-reduced-motion:reduce){.num{animation:none}}
 </style>
 </head>
 <body>
 <main>
-  <h1>Millers BPM<small>~ The Official Home Page of Miller's Current Tempo ~</small></h1>
-
-  <hr>
-
-  <div class="marq"><span>*** WELCOME TO MILLERS BPM *** MILLER IS CURRENTLY AT 106 BPM *** THANK YOU FOR VISITING *** PLEASE SIGN THE GUESTBOOK ***</span></div>
-
-  <hr>
-
-  <figure>
-    <div class="photo"><img src="miller.jpg" alt="Miller in a cap and glasses, giving two thumbs up in front of shelves of vinyl records and a DJ mixer" width="480" height="640"></div>
-    <figcaption>This is Miller.</figcaption>
-  </figure>
-
-  <hr>
-
-  <p><span class="heart" aria-hidden="true">&#9829;</span> <b>Miller's current BPM is:</b> <span class="heart" aria-hidden="true">&#9829;</span></p>
-
-  <table class="bpm">
-    <tr><td class="label">CURRENT BPM</td></tr>
-    <tr><td class="num">106<span class="unit"> BPM</span></td></tr>
-  </table>
-
-  <p class="tiny"><i>Last updated: December 18, 2026</i></p>
-
-  <hr>
-
-  <div class="uc"><b>&#9888; UNDER CONSTRUCTION &#9888;</b></div>
-
-  <p>You are visitor number
-    <span class="counter" aria-label="000106"><span>0</span><span>0</span><span>0</span><span>1</span><span>0</span><span>6</span></span>
-  </p>
-
-  <hr>
-
-  <p class="nav">[ <a href="#">Home</a> | <a href="#">BPM History</a> | <a href="#">Guestbook</a> | <a href="#">Links</a> | <a href="#">Email Miller</a> ]</p>
-
-  <div class="badges">
-    <div class="badge b1">BEST VIEWED IN<br>NETSCAPE</div>
-    <div class="badge b2">MADE WITH<br>NOTEPAD</div>
-    <div class="badge b3">800 x 600<br>RESOLUTION</div>
+  <h1>Millers BPM</h1>
+  <div class="wrap">
+    <div class="photo"><img src="miller.jpg" alt="Miller in a cap and glasses, giving two thumbs up in front of shelves of vinyl records" width="480" height="640"></div>
+    <table>
+      <tr><td class="label">CURRENT BPM</td></tr>
+      <tr><td class="num">106<small> BPM</small></td></tr>
+    </table>
   </div>
-
-  <p class="tiny">&copy; 1994 Millers BPM. All rights reserved.</p>
 </main>
 </body>
 </html>
