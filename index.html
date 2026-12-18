@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Millers BPM</title>
-<meta name="claude:search" content="A retro early-1990s style web page called Millers BPM. It shows a photo of Miller in front of a wall of records and his current tempo, 106 BPM, in big blinking red text. Gray background, Times New Roman and beveled borders, like a Netscape-era home page.">
+<meta name="claude:search" content="A retro early-1990s style web page called Millers BPM. It shows a photo of Miller in front of a wall of records and his current tempo, 108 BPM, in big blinking red text, under a blinking live now badge. Gray background, Times New Roman and beveled borders, like a Netscape-era home page.">
 <style>
 :root{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
@@ -14,24 +14,27 @@ main{min-height:100%;display:flex;flex-direction:column;align-items:center;justi
 h1{font-size:clamp(32px,7vh,52px);margin:0;line-height:1.05;color:#000080}
 .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:24px}
 .photo{border:4px outset #fff;background:#fff}
-.photo img{display:block;height:min(52vh,560px);width:auto;max-width:100%}
+.photo img{display:block;height:min(46vh,560px);width:auto;max-width:100%}
 table{border:4px ridge #fff;background:#000080;border-spacing:4px}
 td{border:2px inset #fff;padding:8px 24px;background:#000}
 .label{font:bold 18px Arial,Helvetica,sans-serif;color:#fff;background:#000080;border:0}
 .num{font:bold clamp(64px,14vh,130px)/1 "Courier New",monospace;color:#f00;animation:blink 1s steps(1) infinite}
 .num small{font-size:.35em;color:#ff0}
+.live{display:inline-flex;align-items:center;gap:8px;background:#f00;color:#fff;font:bold 18px Arial,Helvetica,sans-serif;padding:4px 14px;border:3px outset #ff8080}
+.dot{width:12px;height:12px;border-radius:50%;background:#fff;animation:blink 1s steps(1) infinite}
 @keyframes blink{50%{opacity:0}}
-@media (prefers-reduced-motion:reduce){.num{animation:none}}
+@media (prefers-reduced-motion:reduce){.num,.dot{animation:none}}
 </style>
 </head>
 <body>
 <main>
+  <div class="live"><span class="dot"></span>LIVE NOW</div>
   <h1>Millers BPM</h1>
   <div class="wrap">
     <div class="photo"><img src="miller-2.jpg" alt="Miller DJing at the decks in front of shelves of vinyl records" width="480" height="640"></div>
     <table>
       <tr><td class="label">CURRENT BPM</td></tr>
-      <tr><td class="num">106<small> BPM</small></td></tr>
+      <tr><td class="num">108<small> BPM</small></td></tr>
     </table>
   </div>
 </main>
